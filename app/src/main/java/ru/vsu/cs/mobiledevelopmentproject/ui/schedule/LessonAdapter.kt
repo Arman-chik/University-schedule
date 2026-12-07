@@ -7,9 +7,10 @@ import androidx.core.view.isVisible
 import androidx.recyclerview.widget.RecyclerView
 import ru.vsu.cs.mobiledevelopmentproject.databinding.ItemLessonBinding
 import ru.vsu.cs.mobiledevelopmentproject.domain.model.Lesson
-import ru.vsu.cs.mobiledevelopmentproject.domain.model.WeekType
 
-class LessonAdapter : RecyclerView.Adapter<LessonAdapter.LessonViewHolder>() {
+class LessonAdapter(
+    private val onLessonClick: ((Lesson) -> Unit)? = null,
+) : RecyclerView.Adapter<LessonAdapter.LessonViewHolder>() {
 
     private var items: List<Lesson> = emptyList()
 
@@ -31,14 +32,14 @@ class LessonAdapter : RecyclerView.Adapter<LessonAdapter.LessonViewHolder>() {
         val lesson = items[position]
         with(holder.binding) {
             lessonTime.text = "${lesson.day} · ${lesson.time}"
-            lessonWeek.text = when (lesson.week) {
-                WeekType.EVERY -> "каждую неделю"
-                WeekType.NUMERATOR -> "числитель"
-                WeekType.DENOMINATOR -> "знаменатель"
-            }
+            lessonWeek.setText(lesson.week.label)
             lessonTitle.text = lesson.title
-            lessonDetails.text = lesson.details
-            lessonDetails.isVisible = lesson.details != null
+            lessonDetails.text = listOfNotNull(lesson.teacher, lesson.location).joinToString(", ")
+            lessonDetails.isVisible = lessonDetails.text.isNotEmpty()
+            onLessonClick?.let { openLesson ->
+                root.isFocusable = true
+                root.setOnClickListener { openLesson(lesson) }
+            }
         }
     }
 

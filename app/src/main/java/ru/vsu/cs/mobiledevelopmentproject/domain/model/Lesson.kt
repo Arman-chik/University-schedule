@@ -4,6 +4,7 @@ data class Lesson(
     val day: String,
     val time: String,
     val title: String,
-    val details: String?,
-    val week: WeekType
+    val teacher: String?,
+    val week: WeekType,
+    val location: String? = null,
 )

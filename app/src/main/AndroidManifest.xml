@@ -24,6 +24,9 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+        <activity android:name=".ui.schedule.ScheduleActivity" android:exported="false" />
+        <activity android:name=".ui.schedule.LessonDetailsActivity" android:exported="false" />
+        <activity android:name=".ui.schedule.ScheduleFileActivity" android:exported="false" />
     </application>
 
 </manifest>
