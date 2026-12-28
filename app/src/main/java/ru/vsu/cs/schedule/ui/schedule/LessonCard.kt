@@ -1,6 +1,7 @@
 package ru.vsu.cs.schedule.ui.schedule
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -28,16 +29,16 @@ import ru.vsu.cs.schedule.domain.LessonStatus
 import ru.vsu.cs.schedule.domain.model.Lesson
 import ru.vsu.cs.schedule.domain.model.LessonFormat
 import ru.vsu.cs.schedule.domain.model.LessonWeeks
-import ru.vsu.cs.schedule.ui.theme.LessonClassroom
-import ru.vsu.cs.schedule.ui.theme.LessonMilitary
-import ru.vsu.cs.schedule.ui.theme.LessonOnline
-import ru.vsu.cs.schedule.ui.theme.LessonSport
 
+import ru.vsu.cs.schedule.ui.theme.LessonMilitaryLight
+import ru.vsu.cs.schedule.ui.theme.LessonMilitaryDark
+
+@Composable
 fun LessonFormat.accentColor(): Color = when (this) {
-    LessonFormat.CLASSROOM -> LessonClassroom
-    LessonFormat.ONLINE -> LessonOnline
-    LessonFormat.PHYSICAL_EDUCATION -> LessonSport
-    LessonFormat.MILITARY -> LessonMilitary
+    LessonFormat.CLASSROOM -> MaterialTheme.colorScheme.primary
+    LessonFormat.ONLINE -> MaterialTheme.colorScheme.secondary
+    LessonFormat.PHYSICAL_EDUCATION -> MaterialTheme.colorScheme.tertiary
+    LessonFormat.MILITARY -> if (isSystemInDarkTheme()) LessonMilitaryDark else LessonMilitaryLight
 }
 
 @Composable
