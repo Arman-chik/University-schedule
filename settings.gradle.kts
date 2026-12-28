@@ -22,5 +22,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "Mobile development project"
+rootProject.name = "University-schedule"
 include(":app")

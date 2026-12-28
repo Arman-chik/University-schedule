@@ -1,32 +1,3 @@
 <resources>
-    <string name="app_name">Расписание пар</string>
-    <string name="choose_group">Выберите группу</string>
-    <string name="faculty_and_year">ФКН · 3 курс</string>
-    <string name="group_search">Номер группы</string>
-    <string name="group_number">%1$d группа</string>
-    <string name="no_groups">Группы не найдены</string>
-    <string name="groups">Группы</string>
-    <string name="group_heading">Расписание %1$d группы</string>
-    <string name="schedule_file">Файл расписания</string>
-    <string name="day_filter">День</string>
-    <string name="week_filter">Неделя</string>
-    <string name="week_every">Каждую неделю</string>
-    <string name="week_numerator">Числитель</string>
-    <string name="week_denominator">Знаменатель</string>
-    <string name="no_lessons">Пар нет</string>
-    <string name="back_to_schedule">К расписанию</string>
-    <string name="lesson_time">%1$s · %2$s · %3$s</string>
-    <string name="teacher">Преподаватель</string>
-    <string name="location">Место проведения</string>
-    <string name="teacher_unknown">Не указан</string>
-    <string name="location_unknown">Не указано</string>
-    <string-array name="schedule_days">
-        <item>Пн</item>
-        <item>Вт</item>
-        <item>Ср</item>
-        <item>Чт</item>
-        <item>Пт</item>
-        <item>Сб</item>
-        <item>Вс</item>
-    </string-array>
+    <string name="app_name">���������� ���</string>
 </resources>
